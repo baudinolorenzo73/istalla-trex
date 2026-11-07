@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/icona-192.png">
+<script src="versione.js"></script>
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Installa T-Rex</title>
+<meta name="theme-color" content="#0a0814">
+<style>
+:root{
+  --bg:#07060f; --card:#120f22; --card2:#1a1630; --line:#2c2650;
+  --ink:#e9e6ff; --dim:#a7a1cc; --green:#39ff14; --cyan:#00f0ff; --mag:#ff2a6d; --yel:#ffe100;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px;
+  background-image:radial-gradient(rgba(120,100,200,.13) 1px,transparent 1px);background-size:14px 14px}
+header{position:sticky;top:0;z-index:10;background:rgba(7,6,15,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.testa{display:flex;align-items:center;gap:10px;padding:12px 16px 6px;max-width:760px;margin:0 auto}
+.testa h1{margin:0;font:800 21px/1.1 ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.5px;color:var(--green);text-shadow:0 0 10px rgba(57,255,20,.45)}
+.testa small{display:block;color:var(--dim);font:12px ui-monospace,monospace}
+nav{display:flex;gap:6px;padding:6px 12px 10px;max-width:760px;margin:0 auto;overflow-x:auto}
+nav button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--dim);font:600 14px system-ui,sans-serif;white-space:nowrap}
+nav button[aria-selected="true"]{color:#07060f;background:var(--cyan);border-color:var(--cyan)}
+main{max-width:760px;margin:0 auto;padding:12px 16px}
+section.pag{display:none}
+section.pag.attiva{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font:700 17px system-ui,sans-serif;color:var(--cyan)}
+.card h2 .n{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:6px;border-radius:50%;background:var(--cyan);color:#07060f;font-size:14px}
+.card p{margin:6px 0}
+.dim{color:var(--dim)}
+.piccolo{font-size:13px}
+button.az,a.az,label.az{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 16px;border-radius:12px;border:0;
+  background:var(--green);color:#07060f;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button.az.sec,label.az.sec{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.az.peri{background:transparent;color:var(--mag);border:1px solid var(--mag)}
+button.az:disabled{opacity:.45}
+.riga{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.riga>*{flex:1 1 150px}
+input[type=text],input[type=url],select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0918;color:var(--ink);font:15px ui-monospace,"DejaVu Sans Mono",monospace}
+label.campo{display:block;margin:10px 0 4px;color:var(--dim);font-size:14px}
+input[type=file]{display:none}
+.spunta{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.spunta input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--green)}
+.pkg{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--card2)}
+.pkg.scelto{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.pkg .tit{font-weight:700;word-break:break-all}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;font:700 12px ui-monospace,monospace;margin:2px 4px 2px 0}
+.ok{background:rgba(57,255,20,.15);color:var(--green);border:1px solid rgba(57,255,20,.5)}
+.no{background:rgba(255,42,109,.12);color:var(--mag);border:1px solid rgba(255,42,109,.5)}
+.info{background:rgba(0,240,255,.1);color:var(--cyan);border:1px solid rgba(0,240,255,.4)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}
+.msg.vis{display:block}
+.msg.ok{background:rgba(57,255,20,.1);color:#b9ffa6;border:1px solid rgba(57,255,20,.4)}
+.msg.no{background:rgba(255,42,109,.1);color:#ffb3c7;border:1px solid rgba(255,42,109,.45)}
+.msg.av{background:rgba(255,225,0,.08);color:#fff2a1;border:1px solid rgba(255,225,0,.4)}
+.codice{font:13px/1.4 ui-monospace,"DejaVu Sans Mono",monospace;word-break:break-all;background:#0b0918;border:1px solid var(--line);border-radius:8px;padding:8px}
+#qrBox{display:flex;justify-content:center;margin-top:10px}
+#qrCanvas{width:100%;max-width:420px;height:auto;border-radius:12px;background:#fff}
+ol.passi{margin:6px 0;padding-left:22px}
+ol.passi li{margin:6px 0}
+.voce{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;background:var(--card2)}
+.voce .tit{font-weight:700;color:var(--ink)}
+.voce .riga button{flex:1 1 90px;min-height:44px;font-size:14px}
+.vuoto{color:var(--dim);text-align:center;padding:20px}
+footer{text-align:center;color:var(--dim);font:12px ui-monospace,monospace;padding:14px 0 6px}
+b.g{color:var(--green)} b.c{color:var(--cyan)} b.m{color:var(--mag)}
+</style>
+</head>
+<body>
+<header>
+  <div class="testa">
+    <div>
+      <h1>&gt; INSTALLA T-REX_</h1>
+      <small>quadranti e app Zepp OS via QR · by Lollo ®2026</small>
+    </div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" data-pag="installa" aria-selected="true">⚡ Installa</button>
+    <button role="tab" data-pag="libreria" aria-selected="false">📦 Libreria</button>
+    <button role="tab" data-pag="guida" aria-selected="false">📖 Guida</button>
+    <button role="tab" data-pag="impostazioni" aria-selected="false">⚙ Opzioni</button>
+  </nav>
+</header>
+
+<main>
+<!-- =================================== INSTALLA =================================== -->
+<section class="pag attiva" id="pag-installa">
+  <div class="card">
+    <h2><span class="n">1</span>Scegli il pacchetto</h2>
+    <p class="dim piccolo">Un file <b class="c">.zab</b> (quello creato da <code>zeus build</code>) oppure un <b class="c">.zpk</b>. Resta tutto sul telefono: nessun file viene inviato da nessuna parte.</p>
+    <div class="riga">
+      <label class="az" for="fileIn">📂 Apri .zab / .zpk</label>
+      <button class="az sec" type="button" id="btnHoLink">🔗 Ho già un link .zpk</button>
+    </div>
+    <input type="file" id="fileIn" accept=".zab,.zpk,.zip,application/zip,application/octet-stream">
+    <div id="boxLink" style="display:none">
+      <label class="campo" for="linkDiretto">Indirizzo pubblico del file .zpk (https://…) oppure il testo zpkd1://…</label>
+      <input type="url" id="linkDiretto" placeholder="https://utente.github.io/repo/nome.zpk" autocomplete="off" spellcheck="false">
+      <label class="campo" for="linkNome">Nome da mostrare</label>
+      <input type="text" id="linkNome" placeholder="Es. Quadrante Cyber Lollo">
+      <div class="riga"><button class="az" type="button" id="btnUsaLink">Crea il QR</button></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </div>
+
+  <div class="card" id="card2" style="display:none">
+    <h2><span class="n">2</span>Controlla e prepara</h2>
+    <div id="infoPkg"></div>
+    <div id="elencoZpk"></div>
+    <label class="spunta"><input type="checkbox" id="chkPatch" checked>
+      <span>Rendi il QR <b class="g">permanente</b><br><span class="dim piccolo">Imposta la modalità "preview" e toglie la scadenza di 48 ore che <code>zeus build</code> mette nel pacchetto. Il codice del quadrante non viene toccato.</span></span></label>
+    <div class="riga"><button class="az" type="button" id="btnPrepara">🛠 Prepara il .zpk</button></div>
+    <div class="msg" id="msg2"></div>
+  </div>
+
+  <div class="card" id="card3" style="display:none">
+    <h2><span class="n">3</span>Mettilo online</h2>
+    <p class="dim piccolo">L'app Zepp scarica il pacchetto da un indirizzo pubblico. Il modo più semplice: il repository <b class="c" id="lblRepo">zepp-pacchetti</b> su GitHub Pages, pubblicato con <b>Pubblica</b>.</p>
+    <div class="riga">
+      <button class="az" type="button" id="btnZipPubblica">📦 ZIP per Pubblica</button>
+      <button class="az sec" type="button" id="btnScaricaZpk">⬇ Solo il .zpk</button>
+    </div>
+    <p class="dim piccolo">Lo ZIP contiene <b>tutti</b> i pacchetti della Libreria: Pubblica sostituisce l'intero repository, quindi così non se ne perde nessuno.</p>
+    <label class="campo" for="urlPub">Indirizzo pubblico del file (calcolato dalle ⚙ Opzioni, puoi cambiarlo)</label>
+    <input type="url" id="urlPub" autocomplete="off" spellcheck="false">
+    <div class="riga"><button class="az sec" type="button" id="btnVerifica">🔍 Verifica il link</button></div>
+    <div class="msg" id="msg3"></div>
+  </div>
+
+  <div class="card" id="card4" style="display:none">
+    <h2><span class="n">4</span>Il QR per l'app Zepp</h2>
+    <div id="qrBox"><canvas id="qrCanvas" width="900" height="1080" aria-label="Codice QR di installazione"></canvas></div>
+    <p class="codice" id="qrTesto"></p>
+    <div class="riga">
+      <button class="az" type="button" id="btnSalvaQr">💾 Salva immagine QR</button>
+      <button class="az sec" type="button" id="btnCondividiQr">📤 Condividi</button>
+      <button class="az sec" type="button" id="btnCopiaQr">📋 Copia testo</button>
+    </div>
+    <p class="dim piccolo">Il telefono non può inquadrare il proprio schermo: salva l'immagine e nello scanner dell'app Zepp tocca l'icona <b>galleria</b> per sceglierla. Passi completi nella Guida.</p>
+    <div class="msg" id="msg4"></div>
+  </div>
+</section>
+
+<!-- =================================== LIBRERIA =================================== -->
+<section class="pag" id="pag-libreria">
+  <div class="card">
+    <h2>📦 I tuoi pacchetti</h2>
+    <p class="dim piccolo">Ogni pacchetto preparato resta qui, sul telefono. Tocca <b>QR</b> per reinstallarlo quando vuoi.</p>
+    <div class="riga">
+      <button class="az" type="button" id="btnZipTutti">📦 ZIP per Pubblica</button>
+      <button class="az sec" type="button" id="btnVerificaTutti">🔍 Verifica tutti i link</button>
+    </div>
+    <div class="msg" id="msgLib"></div>
+    <div id="listaLib"></div>
+  </div>
+</section>
+
+<!-- =================================== GUIDA =================================== -->
+<section class="pag" id="pag-guida">
+  <div class="card">
+    <h2>Come funziona, in breve</h2>
+    <p>L'app Zepp, in <b>modalità sviluppatore</b>, sa installare un quadrante o un'app leggendo un QR che contiene <span class="codice" style="display:inline;padding:1px 5px">zpkd1://</span> seguito dall'indirizzo di un file <b>.zpk</b> pubblico. Questa app:</p>
+    <ol class="passi">
+      <li>apre il tuo <b>.zab</b> e sceglie il <b>.zpk</b> giusto per il tuo T-Rex 3 Pro;</li>
+      <li>lo rende <b>permanente</b> (altrimenti scade 48 ore dopo la compilazione);</li>
+      <li>prepara lo <b>ZIP per Pubblica</b> che lo mette su GitHub Pages;</li>
+      <li>crea il <b>QR</b> da dare all'app Zepp.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>A · Attiva la modalità sviluppatore (una volta sola)</h2>
+    <ol class="passi">
+      <li>Apri l'app <b>Zepp</b> → <b>Profilo</b> → <b>Impostazioni</b> → <b>Informazioni</b>.</li>
+      <li>Tocca più volte l'<b>icona dell'app Zepp</b> finché compare il messaggio di conferma.</li>
+      <li>Torna in <b>Profilo</b> → tocca il tuo <b>T-Rex 3 Pro</b> → scorri in fondo: ora c'è <b>Modalità sviluppatore</b>.</li>
+    </ol>
+    <p class="dim piccolo">Se l'hai già fatto per le tue altre app, salta questo passo.</p>
+  </div>
+  <div class="card">
+    <h2>B · Prima volta: il repository dei pacchetti</h2>
+    <ol class="passi">
+      <li>Su GitHub crea un repository <b>pubblico</b> chiamato come in ⚙ Opzioni (di serie <b class="c">zepp-pacchetti</b>). Deve essere pubblico: l'app Zepp scarica senza password.</li>
+      <li>Attiva <b>Pages</b> sul ramo principale, cartella <b>/ (root)</b>. Pubblica può farlo con «🗺️ Apri il sito (HTML)».</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>C · Ogni installazione</h2>
+    <ol class="passi">
+      <li><b>⚡ Installa</b> → apri il <b>.zab</b> → <b>Prepara il .zpk</b>.</li>
+      <li><b>ZIP per Pubblica</b> → in Pubblica scegli il repository dei pacchetti, carica lo ZIP, <b>Analizza</b>, poi <b>Pubblica</b>.</li>
+      <li>Aspetta 1–3 minuti, poi <b>Verifica il link</b>: deve diventare verde.</li>
+      <li><b>Salva immagine QR</b>.</li>
+      <li>App Zepp → <b>Profilo</b> → il tuo orologio → <b>Modalità sviluppatore</b> → <b>+</b> (o l'icona di scansione) → icona <b>galleria</b> → scegli l'immagine del QR → <b>Installa</b>.</li>
+      <li>Sull'orologio: tieni premuto il quadrante attuale e scegli quello nuovo. Le app compaiono nell'elenco app.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Se qualcosa non va</h2>
+    <ol class="passi">
+      <li><b>Verifica in rosso (404)</b>: Pages non è attivo, il repository è privato, oppure servono ancora 1–3 minuti.</li>
+      <li><b>«Non compatibile»</b> nell'app Zepp: il pacchetto non è per il tuo modello. Controlla 44/48 mm in ⚙ Opzioni.</li>
+      <li><b>Lo scanner non legge il QR</b>: ingrandisci l'immagine o mostrala da un secondo telefono.</li>
+      <li><b>File .bin</b>: sono quadranti dei vecchi orologi (non Zepp OS) e non si installano così.</li>
+      <li><b>ZIP del progetto sorgente</b> (con <code>app.json</code> e cartella <code>watchface/</code>): va prima compilato con <code>zeus build</code>, che crea il .zab nella cartella <code>dist/</code>.</li>
+    </ol>
+    <p class="dim piccolo">Nota onesta: il QR <code>zpkd1://</code> è un metodo usato dalla comunità di sviluppatori, non una funzione documentata da Zepp. Funziona con la modalità sviluppatore, ma un aggiornamento dell'app Zepp potrebbe cambiarlo.</p>
+  </div>
+</section>
+
+<!-- =================================== IMPOSTAZIONI =================================== -->
+<section class="pag" id="pag-impostazioni">
+  <div class="card">
+    <h2>⚙ Impostazioni</h2>
+    <label class="campo" for="impModello">Il tuo orologio</label>
+    <select id="impModello"></select>
+    <label class="campo" for="impUtente">Utente GitHub</label>
+    <input type="text" id="impUtente" autocomplete="off" spellcheck="false">
+    <label class="campo" for="impRepo">Repository dei pacchetti (pubblico, con Pages attivo)</label>
+    <input type="text" id="impRepo" autocomplete="off" spellcheck="false">
+    <p class="dim piccolo">Indirizzo dei file: <span class="codice" id="impAnteprima" style="display:inline;padding:1px 5px"></span></p>
+    <label class="spunta"><input type="checkbox" id="impPatch"><span>Rendi permanenti i pacchetti (consigliato)</span></label>
+    <div class="riga"><button class="az" type="button" id="btnSalvaImp">Salva</button></div>
+    <div class="msg" id="msgImp"></div>
+  </div>
+  <div class="card">
+    <h2>Copia di sicurezza</h2>
+    <p class="dim piccolo">La Libreria vive nella memoria del browser: se cancelli i dati del sito la perdi. Salva ogni tanto un file con tutti i pacchetti.</p>
+    <div class="riga">
+      <button class="az sec" type="button" id="btnBackup">💾 Salva copia</button>
+      <label class="az sec" for="fileBackup">📂 Ripristina copia</label>
+    </div>
+    <input type="file" id="fileBackup" accept=".zip,application/zip">
+    <div class="msg" id="msgBackup"></div>
+  </div>
+</section>
+
+<footer>by Lollo ®2026 · v<span class="num-versione"></span></footer>
+</main>
+
+<script src="lib/jszip.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script>
+/* =========================================================================
+   Installa T-Rex — by Lollo ®2026
+   Prepara quadranti e app Zepp OS per l'installazione via QR zpkd1://
+   ========================================================================= */
+(function () {
+'use strict';
+
+/* ---------- modelli conosciuti (deviceSource) ---------- */
+var MODELLI = {
+  'trex3pro44': { nome: 'T-Rex 3 Pro 44 mm', sigla: 'trex3pro44', ids: [10682624, 10682625, 10682627] },
+  'trex3pro48': { nome: 'T-Rex 3 Pro 48 mm', sigla: 'trex3pro48', ids: [10551552, 10551553, 10551555] }
+};
+function nomeDispositivo(id) {
+  id = Number(id);
+  for (var k in MODELLI) { if (MODELLI[k].ids.indexOf(id) >= 0) return MODELLI[k].nome; }
+  return 'dispositivo ' + id;
+}
+
+var SCADENZA_MAX = 2147483647;   // massimo intero a 32 bit con segno
+var CHIAVE_IMP = 'installa-trex.impostazioni';
+
+/* ---------- utilità ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function msg(id, testo, tipo) {
+  var e = $(id);
+  if (!testo) { e.className = 'msg'; e.innerHTML = ''; return; }
+  e.className = 'msg vis ' + (tipo || 'ok'); e.innerHTML = testo;
+}
+function kb(n) { return n < 1048576 ? Math.round(n / 1024) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+function slug(s) {
+  s = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pacchetto';
+}
+function scarica(blob, nome) {
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function dataIt(sec) {
+  try { return new Date(sec * 1000).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return String(sec); }
+}
+function versioneTimbro() {
+  var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+  // numeri crescenti nel tempo: Pubblica non blocca mai per "versione più vecchia"
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + p(d.getDate()) + '.' + p(d.getHours()) + p(d.getMinutes());
+}
+
+/* ---------- impostazioni (localStorage, protetto) ---------- */
+var imp = { modello: 'trex3pro44', utente: 'baudinolorenzo73', repo: 'zepp-pacchetti', patch: true };
+try { var salvate = JSON.parse(localStorage.getItem(CHIAVE_IMP) || 'null'); if (salvate) { for (var k in salvate) imp[k] = salvate[k]; } } catch (e) { /* storage non disponibile */ }
+function salvaImp() { try { localStorage.setItem(CHIAVE_IMP, JSON.stringify(imp)); return true; } catch (e) { return false; } }
+function baseUrl() { return 'https://' + imp.utente.toLowerCase() + '.github.io/' + imp.repo + '/'; }
+
+/* ---------- archivio pacchetti (IndexedDB; se manca, solo memoria) ---------- */
+var DB = null, memoria = {};
+function apriDb() {
+  return new Promise(function (ok) {
+    try {
+      var r = indexedDB.open('installa-trex', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('pacchetti', { keyPath: 'id' }); };
+      r.onsuccess = function () { DB = r.result; ok(); };
+      r.onerror = function () { ok(); };
+    } catch (e) { ok(); }
+  });
+}
+function tx(modo, fn) {
+  return new Promise(function (ok, ko) {
+    if (!DB) { ok(fn(null)); return; }
+    var t = DB.transaction('pacchetti', modo), st = t.objectStore('pacchetti'), ris = fn(st);
+    t.oncomplete = function () { ok(ris && ris.result !== undefined ? ris.result : ris); };
+    t.onerror = function () { ko(t.error); };
+  });
+}
+function dbMetti(v) { if (!DB) { memoria[v.id] = v; return Promise.resolve(); } return tx('readwrite', function (s) { s.put(v); }); }
+function dbTogli(id) { if (!DB) { delete memoria[id]; return Promise.resolve(); } return tx('readwrite', function (s) { s.delete(id); }); }
+function dbTutti() {
+  if (!DB) return Promise.resolve(Object.keys(memoria).map(function (k) { return memoria[k]; }));
+  return tx('readonly', function (s) { return s.getAll(); }).then(function (l) { return (l || []).sort(function (a, b) { return b.data - a.data; }); });
+}
+
+/* ---------- lettura pacchetti Zepp ---------- */
+// Struttura (dal pacchettizzatore ufficiale zpm):
+//   .zab = ZIP con manifest.json + un .zpk per ogni gruppo di dispositivi
+//   .zpk = ZIP con device.zip (e app-side.zip per le app)
+//   device.zip = ZIP con app.json compilato, che contiene packageInfo { mode, timeStamp, expiredTime }
+function leggiZpk(bytes, nomeFile, piattaformeManifest) {
+  return JSZip.loadAsync(bytes).then(function (zpk) {
+    var dev = zpk.file('device.zip');
+    if (!dev) throw new Error('nel file «' + nomeFile + '» manca device.zip: non sembra un pacchetto Zepp OS');
+    return dev.async('uint8array').then(function (db) { return JSZip.loadAsync(db); }).then(function (dz) {
+      var aj = dz.file('app.json');
+      if (!aj) throw new Error('in device.zip manca app.json');
+      return aj.async('string').then(function (t) {
+        var j = JSON.parse(t), app = j.app || {};
+        var ids = [];
+        (j.platforms || []).forEach(function (p) { if (p && p.deviceSource != null) ids.push(Number(p.deviceSource)); });
+        (piattaformeManifest || []).forEach(function (p) { if (p && p.deviceSource != null && ids.indexOf(Number(p.deviceSource)) < 0) ids.push(Number(p.deviceSource)); });
+        return {
+          nomeFile: nomeFile, bytes: bytes,
+          nome: app.appName || 'Senza nome', tipo: app.appType || '?',
+          versione: (app.version && (app.version.name || app.version.code)) || '?',
+          appId: app.appId || '?', ids: ids, packageInfo: j.packageInfo || null,
+          haAppSide: !!zpk.file('app-side.zip')
+        };
+      });
+    });
+  });
+}
+
+function leggiFile(file) {
+  return file.arrayBuffer().then(function (buf) {
+    var bytes = new Uint8Array(buf);
+    return JSZip.loadAsync(bytes).then(function (zip) {
+      if (zip.file('device.zip')) {                         // è un .zpk
+        return leggiZpk(bytes, file.name, null).then(function (z) { return [z]; });
+      }
+      var nomiZpk = Object.keys(zip.files).filter(function (n) { return /\.zpk$/i.test(n) && !zip.files[n].dir; });
+      if (nomiZpk.length) {                                 // è un .zab
+        var mf = zip.file('manifest.json'), pMf = mf ? mf.async('string').then(JSON.parse).catch(function () { return null; }) : Promise.resolve(null);
+        return pMf.then(function (man) {
+          var perNome = {};
+          if (man && man.zpks) man.zpks.forEach(function (z) { perNome[z.name] = z.platforms; });
+          return Promise.all(nomiZpk.map(function (n) {
+            return zip.file(n).async('uint8array').then(function (b) { return leggiZpk(b, n, perNome[n]); });
+          }));
+        });
+      }
+      if (zip.file('app.json') || Object.keys(zip.files).some(function (n) { return /(^|\/)app\.json$/.test(n); })) {
+        throw new Error('questo è il <b>progetto sorgente</b>, non un pacchetto. Va prima compilato con <code>zeus build</code>: il .zab compare nella cartella <code>dist/</code>.');
+      }
+      throw new Error('l\'archivio non contiene né .zpk né device.zip: non è un pacchetto Zepp OS.');
+    }, function () {
+      throw new Error('il file non è un archivio ZIP. Se è un <b>.bin</b>, è un quadrante per i vecchi orologi (non Zepp OS) e non si installa così.');
+    });
+  });
+}
+
+/* ---------- patch: modalità preview e niente scadenza ---------- */
+function rendiPermanente(bytes) {
+  return JSZip.loadAsync(bytes).then(function (zpk) {
+    return zpk.file('device.zip').async('uint8array').then(function (db) {
+      return JSZip.loadAsync(db).then(function (dz) {
+        return dz.file('app.json').async('string').then(function (t) {
+          var j = JSON.parse(t);
+          if (!j.packageInfo) return { bytes: bytes, fatto: false, motivo: 'il pacchetto non ha packageInfo: lasciato com\'era' };
+          j.packageInfo.mode = 'preview';
+          j.packageInfo.expiredTime = SCADENZA_MAX;
+          dz.file('app.json', JSON.stringify(j));
+          return dz.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }).then(function (nuovoDev) {
+            zpk.file('device.zip', nuovoDev, { compression: 'STORE' });
+            return zpk.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+          }).then(function (out) { return { bytes: out, fatto: true }; });
+        });
+      });
+    });
+  });
+}
+
+/* ---------- QR ---------- */
+function testoQr(url) {
+  url = String(url || '').trim();
+  if (/^zpkd1:\/\//i.test(url)) return url;
+  return 'zpkd1://' + url.replace(/^https?:\/\//i, '');
+}
+function disegnaQr(canvas, testo, titolo, sotto) {
+  var qr = qrcode(0, 'M'); qr.addData(testo); qr.make();
+  var n = qr.getModuleCount(), W = canvas.width, H = canvas.height;
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  var bordo = 4, lato = W - 120, cella = Math.floor(lato / (n + bordo * 2));
+  var dim = cella * (n + bordo * 2), x0 = Math.floor((W - dim) / 2), y0 = 40;
+  ctx.fillStyle = '#000000';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+    if (qr.isDark(r, c)) ctx.fillRect(x0 + (c + bordo) * cella, y0 + (r + bordo) * cella, cella, cella);
+  }
+  var y = y0 + dim + 52;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#111111'; ctx.font = 'bold 44px system-ui, sans-serif';
+  ctx.fillText(tagliaTesto(ctx, titolo, W - 60), W / 2, y);
+  ctx.fillStyle = '#444444'; ctx.font = '30px system-ui, sans-serif';
+  ctx.fillText(tagliaTesto(ctx, sotto, W - 60), W / 2, y + 46);
+  ctx.fillStyle = '#7a7a7a'; ctx.font = '24px ui-monospace, monospace';
+  ctx.fillText('by Lollo ®2026', W / 2, H - 22);
+}
+function tagliaTesto(ctx, t, max) {
+  t = String(t || '');
+  if (ctx.measureText(t).width <= max) return t;
+  while (t.length > 3 && ctx.measureText(t + '…').width > max) t = t.slice(0, -1);
+  return t + '…';
+}
+
+/* ---------- verifica del link ---------- */
+function verificaLink(url, attesi) {
+  return fetch(url, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return { ok: false, testo: 'Il server risponde <b>' + r.status + '</b>. ' + (r.status === 404 ? 'Il file non c\'è (ancora): pubblica lo ZIP, controlla che Pages sia attivo e il repository pubblico, poi aspetta 1–3 minuti.' : '') };
+    if (r.redirected) return { ok: false, av: true, testo: 'Il link fa un <b>reindirizzamento</b>: l\'app Zepp potrebbe non seguirlo. Meglio GitHub Pages.' };
+    return r.arrayBuffer().then(function (b) {
+      if (attesi && b.byteLength !== attesi) return { ok: false, av: true, testo: 'Il file online pesa ' + kb(b.byteLength) + ', quello preparato ' + kb(attesi) + ': online c\'è una versione diversa. Ripubblica lo ZIP.' };
+      return { ok: true, testo: '✓ Il file è online e scaricabile (' + kb(b.byteLength) + ').' };
+    });
+  }).catch(function () {
+    return { ok: false, av: true, testo: 'Non riesco a controllarlo da qui (rete assente, oppure il sito blocca i controlli dal browser). Non vuol dire per forza che il link non funzioni.' };
+  });
+}
+
+/* ---------- stato della pagina Installa ---------- */
+var stato = { pacchetti: [], scelto: -1, preparato: null };
+
+function compatibile(p) { var ids = MODELLI[imp.modello].ids; return p.ids.some(function (i) { return ids.indexOf(i) >= 0; }); }
+
+function mostraPacchetti() {
+  var ps = stato.pacchetti, p0 = ps[0];
+  var tipo = p0.tipo === 'watchface' ? 'Quadrante' : (p0.tipo === 'app' ? 'App' : p0.tipo);
+  var h = '<p><b>' + esc(p0.nome) + '</b> <span class="badge info">' + esc(tipo) + '</span> <span class="badge info">v' + esc(p0.versione) + '</span></p>';
+  h += '<p class="dim piccolo">appId ' + esc(p0.appId) + ' · ' + ps.length + ' pacchett' + (ps.length === 1 ? 'o' : 'i') + ' nel file · il tuo orologio: <b>' + esc(MODELLI[imp.modello].nome) + '</b></p>';
+  $('infoPkg').innerHTML = h;
+
+  var html = '';
+  ps.forEach(function (p, i) {
+    var comp = compatibile(p);
+    var visti = {}, disp = '';
+    p.ids.forEach(function (id) {
+      var nd = nomeDispositivo(id);
+      if (visti[nd]) return; visti[nd] = 1;
+      disp += '<span class="badge ' + (MODELLI[imp.modello].ids.indexOf(id) >= 0 ? 'ok' : 'info') + '">' + esc(nd) + '</span>';
+    });
+    if (!disp) disp = '<span class="badge no">nessun dispositivo indicato</span>';
+    var scad = '';
+    if (p.packageInfo) {
+      var pi = p.packageInfo;
+      if (pi.mode === 'preview' && pi.expiredTime >= SCADENZA_MAX) scad = 'già permanente';
+      else if (pi.timeStamp && pi.expiredTime) scad = 'modalità «' + esc(pi.mode || '?') + '», scade il ' + dataIt(pi.timeStamp + pi.expiredTime);
+    }
+    html += '<div class="pkg' + (i === stato.scelto ? ' scelto' : '') + '" data-i="' + i + '" role="button" tabindex="0">' +
+      '<div class="tit">' + (comp ? '✅ ' : '⛔ ') + esc(p.nomeFile) + ' <span class="dim piccolo">(' + kb(p.bytes.length) + ')</span></div>' +
+      '<div>' + disp + '</div>' + (scad ? '<div class="dim piccolo">' + scad + '</div>' : '') + '</div>';
+  });
+  $('elencoZpk').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('#elencoZpk .pkg'), function (el) {
+    el.addEventListener('click', function () { stato.scelto = Number(el.getAttribute('data-i')); mostraPacchetti(); controllaScelta(); });
+  });
+}
+
+function controllaScelta() {
+  var p = stato.pacchetti[stato.scelto];
+  if (!p) { msg('msg2', 'Nessun pacchetto è adatto al <b>' + esc(MODELLI[imp.modello].nome) + '</b>. Se hai l\'altra misura cambiala in ⚙ Opzioni; altrimenti il quadrante va compilato anche per il tuo modello.', 'no'); $('btnPrepara').disabled = true; return; }
+  $('btnPrepara').disabled = false;
+  if (!compatibile(p)) msg('msg2', 'Attenzione: questo pacchetto <b>non</b> dichiara il tuo modello. L\'app Zepp probabilmente lo rifiuterà.', 'av');
+  else msg('msg2', '');
+}
+
+$('fileIn').addEventListener('change', function () {
+  var f = this.files && this.files[0]; this.value = '';
+  if (!f) return;
+  ['card2', 'card3', 'card4'].forEach(function (c) { $(c).style.display = 'none'; });
+  $('boxLink').style.display = 'none';
+  msg('msg1', 'Apro «' + esc(f.name) + '»…', 'av');
+  leggiFile(f).then(function (ps) {
+    stato.pacchetti = ps; stato.preparato = null;
+    stato.scelto = -1;
+    for (var i = 0; i < ps.length; i++) { if (compatibile(ps[i])) { stato.scelto = i; break; } }
+    msg('msg1', '✓ Letto «' + esc(f.name) + '».', 'ok');
+    $('chkPatch').checked = !!imp.patch;
+    mostraPacchetti(); controllaScelta();
+    $('card2').style.display = 'block';
+    $('card2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }).catch(function (e) {
+    msg('msg1', '✗ Non posso usarlo: ' + (e && e.message ? e.message : e), 'no');
+  });
+});
+
+$('btnPrepara').addEventListener('click', function () {
+  var p = stato.pacchetti[stato.scelto]; if (!p) return;
+  var btn = this; btn.disabled = true; msg('msg2', 'Preparo…', 'av');
+  var passo = $('chkPatch').checked ? rendiPermanente(p.bytes) : Promise.resolve({ bytes: p.bytes, fatto: false, motivo: 'scelto da te' });
+  passo.then(function (r) {
+    var modello = MODELLI[imp.modello];
+    var nomeFile = slug(p.nome) + '-v' + slug(String(p.versione)).replace(/-/g, '.') + '-' + modello.sigla + '.zpk';
+    var voce = {
+      id: nomeFile, nome: p.nome, tipo: p.tipo, versione: String(p.versione), modello: modello.nome,
+      nomeFile: nomeFile, url: baseUrl() + nomeFile, bytes: r.bytes, permanente: r.fatto, data: Date.now()
+    };
+    stato.preparato = voce;
+    return dbMetti(voce).then(function () {
+      var t = '✓ Pronto: <b>' + esc(nomeFile) + '</b> (' + kb(r.bytes.length) + '), salvato in Libreria.';
+      if (r.fatto) t += '<br>Reso permanente.';
+      else if ($('chkPatch').checked) t += '<br>Non reso permanente: ' + esc(r.motivo) + '.';
+      else t += '<br><b>Attenzione</b>: senza «permanente» il QR smette di funzionare dopo la scadenza indicata sopra.';
+      msg('msg2', t, r.fatto || !$('chkPatch').checked ? 'ok' : 'av');
+      $('urlPub').value = voce.url;
+      $('card3').style.display = 'block';
+      mostraQr(voce);
+      disegnaLibreria();
+    });
+  }).catch(function (e) {
+    msg('msg2', '✗ Errore: ' + esc(e && e.message ? e.message : e), 'no');
+  }).then(function () { btn.disabled = false; });
+});
+
+$('btnScaricaZpk').addEventListener('click', function () {
+  var v = stato.preparato; if (!v) return;
+  scarica(new Blob([v.bytes], { type: 'application/octet-stream' }), v.nomeFile);
+});
+
+$('urlPub').addEventListener('change', function () {
+  var v = stato.preparato; if (!v) return;
+  v.url = this.value.trim();
+  dbMetti(v).then(function () { mostraQr(v); disegnaLibreria(); });
+});
+
+$('btnVerifica').addEventListener('click', function () {
+  var v = stato.preparato, url = $('urlPub').value.trim();
+  if (!/^https:\/\//i.test(url)) { msg('msg3', 'Il link deve iniziare con https://', 'no'); return; }
+  msg('msg3', 'Controllo…', 'av');
+  verificaLink(url, v ? v.bytes.length : 0).then(function (r) { msg('msg3', r.testo, r.ok ? 'ok' : (r.av ? 'av' : 'no')); });
+});
+
+/* ---------- link diretto ---------- */
+$('btnHoLink').addEventListener('click', function () {
+  var b = $('boxLink'); b.style.display = b.style.display === 'none' ? 'block' : 'none';
+});
+$('btnUsaLink').addEventListener('click', function () {
+  var u = $('linkDiretto').value.trim(), nome = $('linkNome').value.trim() || 'Pacchetto';
+  if (!u) { msg('msg1', 'Scrivi l\'indirizzo del file .zpk.', 'no'); return; }
+  if (!/^(https:\/\/|zpkd1:\/\/)/i.test(u)) { msg('msg1', 'Il link deve iniziare con https:// oppure zpkd1://', 'no'); return; }
+  var avv = [];
+  if (!/\.zpk(\?.*)?$/i.test(u)) avv.push('non finisce con .zpk');
+  if (/\?/.test(u)) avv.push('contiene «?»: i link firmati o temporanei di solito non funzionano');
+  if (/github\.com\/[^/]+\/[^/]+\/releases\//i.test(u)) avv.push('è un link alle release di GitHub, che fa un reindirizzamento: meglio GitHub Pages');
+  if (/[^\x20-\x7e]/.test(u)) avv.push('contiene caratteri non ASCII (accenti, spazi speciali): l\'orologio potrebbe non scaricarlo');
+  var url = /^zpkd1:/i.test(u) ? 'https://' + u.replace(/^zpkd1:\/\//i, '') : u;
+  var nomeFile = url.split('/').pop().split('?')[0] || slug(nome) + '.zpk';
+  var voce = { id: 'link:' + url, nome: nome, tipo: 'link', versione: '', modello: '', nomeFile: nomeFile, url: url, bytes: null, permanente: null, data: Date.now() };
+  dbMetti(voce).then(function () {
+    msg('msg1', avv.length ? 'QR creato, ma il link ' + avv.map(esc).join('; ') + '.' : '✓ QR creato e salvato in Libreria.', avv.length ? 'av' : 'ok');
+    ['card2', 'card3'].forEach(function (c) { $(c).style.display = 'none'; });
+    stato.preparato = null;
+    mostraQr(voce); disegnaLibreria();
+  });
+});
+
+/* ---------- QR ---------- */
+var qrCorrente = null;
+function mostraQr(v) {
+  qrCorrente = v;
+  var testo = testoQr(v.url);
+  var sotto = [v.tipo === 'watchface' ? 'Quadrante' : (v.tipo === 'app' ? 'App' : ''), v.versione ? 'v' + v.versione : '', v.modello].filter(Boolean).join(' · ') || v.nomeFile;
+  disegnaQr($('qrCanvas'), testo, v.nome, sotto);
+  $('qrTesto').textContent = testo;
+  msg('msg4', '');
+  $('card4').style.display = 'block';
+}
+function nomePngQr() { return 'qr-' + (qrCorrente ? qrCorrente.nomeFile.replace(/\.zpk$/i, '') : 'zepp') + '.png'; }
+$('btnSalvaQr').addEventListener('click', function () {
+  $('qrCanvas').toBlob(function (b) { scarica(b, nomePngQr()); msg('msg4', '✓ Immagine salvata nei Download: «' + esc(nomePngQr()) + '».', 'ok'); }, 'image/png');
+});
+$('btnCondividiQr').addEventListener('click', function () {
+  $('qrCanvas').toBlob(function (b) {
+    var f = new File([b], nomePngQr(), { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f], title: 'QR installazione' }).catch(function () {});
+    } else { scarica(b, nomePngQr()); msg('msg4', 'Condivisione non disponibile qui: ho salvato l\'immagine.', 'av'); }
+  }, 'image/png');
+});
+$('btnCopiaQr').addEventListener('click', function () {
+  var t = $('qrTesto').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+    msg('msg4', '✓ Copiato.', 'ok');
+  }).catch(function () { msg('msg4', 'Non posso copiare automaticamente: tieni premuto sul testo e copialo.', 'av'); });
+});
+
+/* ---------- ZIP per Pubblica: tutti i pacchetti della Libreria ---------- */
+function creaZipPubblica(idMsg) {
+  return dbTutti().then(function (lista) {
+    var conFile = lista.filter(function (v) { return v.bytes; });
+    if (!conFile.length) { msg(idMsg, 'La Libreria non ha ancora pacchetti preparati.', 'no'); return; }
+    var ver = versioneTimbro(), zip = new JSZip();
+    var righe = conFile.map(function (v) {
+      zip.file(v.nomeFile, v.bytes, { compression: 'STORE' });
+      var q = testoQr(baseUrl() + v.nomeFile);
+      return '<li><b>' + esc(v.nome) + '</b> — ' + esc(v.tipo === 'watchface' ? 'Quadrante' : 'App') + ' v' + esc(v.versione) + ' · ' + esc(v.modello) +
+        '<br><a href="' + esc(v.nomeFile) + '">' + esc(v.nomeFile) + '</a><br><code>' + esc(q) + '</code></li>';
+    }).join('\n');
+    zip.file('index.html', '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Pacchetti Zepp</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;background:#07060f;color:#e9e6ff}' +
+      'a{color:#00f0ff}code{word-break:break-all;color:#39ff14}li{margin:14px 0}</style></head><body><h1>Pacchetti Zepp OS</h1>' +
+      '<p>File per l\'installazione via QR <code>zpkd1://</code> (app Zepp, modalità sviluppatore). Creati con Installa T-Rex.</p><ul>' + righe +
+      '</ul><p style="opacity:.7">by Lollo ®2026 · ' + ver + '</p></body></html>');
+    zip.file('versione.json', JSON.stringify({ versione: ver }) + '\n');
+    zip.file('.nojekyll', '');
+    zip.file('README.md', '# Pacchetti Zepp OS\n\nFile .zpk per installare quadranti e app sull\'Amazfit T-Rex 3 Pro via QR zpkd1://.\nGenerato da Installa T-Rex. by Lollo ®2026\n');
+    return zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }).then(function (b) {
+      var nome = imp.repo + '-v' + ver + '.zip';
+      scarica(b, nome);
+      msg(idMsg, '✓ Salvato «' + esc(nome) + '» con ' + conFile.length + ' pacchett' + (conFile.length === 1 ? 'o' : 'i') + '. In Pubblica caricalo nel repository <b>' + esc(imp.repo) + '</b>.', 'ok');
+    });
+  }).catch(function (e) { msg(idMsg, '✗ Errore: ' + esc(e && e.message ? e.message : e), 'no'); });
+}
+$('btnZipPubblica').addEventListener('click', function () { creaZipPubblica('msg3'); });
+$('btnZipTutti').addEventListener('click', function () { creaZipPubblica('msgLib'); });
+
+/* ---------- Libreria ---------- */
+function disegnaLibreria() {
+  return dbTutti().then(function (lista) {
+    if (!lista.length) { $('listaLib').innerHTML = '<p class="vuoto">Ancora nessun pacchetto. Vai su ⚡ Installa.</p>'; return; }
+    $('listaLib').innerHTML = lista.map(function (v, i) {
+      var tipo = v.tipo === 'watchface' ? 'Quadrante' : (v.tipo === 'app' ? 'App' : 'Link');
+      return '<div class="voce"><div class="tit">' + esc(v.nome) + ' <span class="badge info">' + tipo + '</span>' + (v.versione ? ' <span class="badge info">v' + esc(v.versione) + '</span>' : '') + '</div>' +
+        '<div class="dim piccolo">' + esc(v.modello || '') + (v.permanente ? ' · permanente' : (v.permanente === false ? ' · <span style="color:var(--yel)">non permanente</span>' : '')) + '</div>' +
+        '<div class="codice piccolo" style="margin-top:6px">' + esc(v.url) + '</div>' +
+        '<div class="esito dim piccolo" id="es-' + i + '"></div>' +
+        '<div class="riga"><button class="az" data-az="qr" data-i="' + i + '">QR</button>' +
+        (v.bytes ? '<button class="az sec" data-az="zpk" data-i="' + i + '">⬇ .zpk</button>' : '') +
+        '<button class="az peri" data-az="del" data-i="' + i + '">Elimina</button></div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#listaLib button'), function (b) {
+      b.addEventListener('click', function () {
+        var v = lista[Number(b.getAttribute('data-i'))], az = b.getAttribute('data-az');
+        if (az === 'qr') { mostraScheda('installa'); mostraQr(v); $('card4').scrollIntoView({ behavior: 'smooth' }); }
+        if (az === 'zpk') scarica(new Blob([v.bytes], { type: 'application/octet-stream' }), v.nomeFile);
+        if (az === 'del') {
+          if (b.textContent !== 'Conferma?') { b.textContent = 'Conferma?'; setTimeout(function () { b.textContent = 'Elimina'; }, 3000); return; }
+          dbTogli(v.id).then(disegnaLibreria);
+        }
+      });
+    });
+    $('listaLib')._lista = lista;
+  });
+}
+$('btnVerificaTutti').addEventListener('click', function () {
+  var lista = $('listaLib')._lista || [];
+  if (!lista.length) return;
+  msg('msgLib', 'Controllo ' + lista.length + ' link…', 'av');
+  Promise.all(lista.map(function (v, i) {
+    return verificaLink(v.url, v.bytes ? v.bytes.length : 0).then(function (r) {
+      var e = $('es-' + i); if (e) e.innerHTML = (r.ok ? '<span style="color:var(--green)">' : r.av ? '<span style="color:var(--yel)">' : '<span style="color:var(--mag)">') + r.testo + '</span>';
+      return r.ok;
+    });
+  })).then(function (es) {
+    var ok = es.filter(Boolean).length;
+    msg('msgLib', ok + ' su ' + es.length + ' link funzionano.', ok === es.length ? 'ok' : 'av');
+  });
+});
+
+/* ---------- copia di sicurezza ---------- */
+$('btnBackup').addEventListener('click', function () {
+  dbTutti().then(function (lista) {
+    var zip = new JSZip(), meta = [];
+    lista.forEach(function (v) {
+      var m = {}; for (var k in v) if (k !== 'bytes') m[k] = v[k];
+      if (v.bytes) { zip.file('pacchetti/' + v.nomeFile, v.bytes); m.file = 'pacchetti/' + v.nomeFile; }
+      meta.push(m);
+    });
+    zip.file('libreria.json', JSON.stringify({ app: 'installa-trex', impostazioni: imp, voci: meta }, null, 2));
+    return zip.generateAsync({ type: 'blob', compression: 'DEFLATE' }).then(function (b) {
+      var nome = 'installa-trex-copia-' + versioneTimbro() + '.zip';
+      scarica(b, nome); msg('msgBackup', '✓ Copia salvata: ' + esc(nome), 'ok');
+    });
+  });
+});
+$('fileBackup').addEventListener('change', function () {
+  var f = this.files && this.files[0]; this.value = ''; if (!f) return;
+  JSZip.loadAsync(f).then(function (zip) {
+    var lj = zip.file('libreria.json'); if (!lj) throw new Error('non è una copia di Installa T-Rex');
+    return lj.async('string').then(JSON.parse).then(function (d) {
+      return Promise.all((d.voci || []).map(function (m) {
+        var p = m.file && zip.file(m.file) ? zip.file(m.file).async('uint8array') : Promise.resolve(null);
+        return p.then(function (b) { m.bytes = b; delete m.file; return dbMetti(m); });
+      })).then(function () { return (d.voci || []).length; });
+    });
+  }).then(function (n) { msg('msgBackup', '✓ Ripristinati ' + n + ' pacchetti.', 'ok'); disegnaLibreria(); })
+    .catch(function (e) { msg('msgBackup', '✗ ' + esc(e && e.message ? e.message : e), 'no'); });
+});
+
+/* ---------- impostazioni ---------- */
+function caricaImpUi() {
+  $('impModello').innerHTML = Object.keys(MODELLI).map(function (k) { return '<option value="' + k + '">' + esc(MODELLI[k].nome) + '</option>'; }).join('');
+  $('impModello').value = imp.modello;
+  $('impUtente').value = imp.utente; $('impRepo').value = imp.repo; $('impPatch').checked = !!imp.patch;
+  aggiornaAnteprima();
+}
+function aggiornaAnteprima() {
+  var u = $('impUtente').value.trim() || '?', r = $('impRepo').value.trim() || '?';
+  $('impAnteprima').textContent = 'https://' + u.toLowerCase() + '.github.io/' + r + '/nome.zpk';
+  $('lblRepo').textContent = imp.repo;
+}
+$('impUtente').addEventListener('input', aggiornaAnteprima);
+$('impRepo').addEventListener('input', aggiornaAnteprima);
+$('btnSalvaImp').addEventListener('click', function () {
+  var u = $('impUtente').value.trim(), r = $('impRepo').value.trim();
+  if (!/^[A-Za-z0-9-]+$/.test(u)) { msg('msgImp', 'Utente GitHub non valido.', 'no'); return; }
+  if (!/^[A-Za-z0-9._-]+$/.test(r)) { msg('msgImp', 'Nome repository non valido (solo lettere, numeri, - . _).', 'no'); return; }
+  imp.utente = u; imp.repo = r; imp.modello = $('impModello').value; imp.patch = $('impPatch').checked;
+  var ok = salvaImp(); aggiornaAnteprima();
+  msg('msgImp', ok ? '✓ Salvate.' : 'Salvate solo per questa sessione (memoria del browser non disponibile).', ok ? 'ok' : 'av');
+  if (stato.pacchetti.length) { mostraPacchetti(); controllaScelta(); }
+});
+
+/* ---------- schede ---------- */
+function mostraScheda(n) {
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-pag') === n ? 'true' : 'false'); });
+  Array.prototype.forEach.call(document.querySelectorAll('section.pag'), function (s) { s.classList.toggle('attiva', s.id === 'pag-' + n); });
+  window.scrollTo(0, 0);
+  if (n === 'libreria') disegnaLibreria();
+}
+Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) {
+  b.addEventListener('click', function () { mostraScheda(b.getAttribute('data-pag')); });
+});
+
+/* ---------- avvio ---------- */
+caricaImpUi();
+apriDb().then(disegnaLibreria);
+window.__installaTrex = { leggiFile: leggiFile, rendiPermanente: rendiPermanente, testoQr: testoQr };  // per i test
+})();
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
