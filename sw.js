@@ -4,8 +4,8 @@
    L'elenco dei file qui sotto lo scrive crea_pwa_zip.py a ogni versione. */
 importScripts('versione.js'); // definisce self.VERSIONE
 
-const CACHE = 'installa-trex-' + self.VERSIONE;
-const FILE = [
+const CACHE =( 'installa-trex-' + self.VERSIONE)+'-brand-20261128';
+const FILE = ['./lollo-logo.png',
   "./",
   "icone/icona-192.png",
   "icone/icona-512.png",
